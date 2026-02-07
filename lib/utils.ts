@@ -14,6 +14,8 @@ export function getUserList(): User[] {
 }
 
 export function getActiveUser() {
+  if (typeof window === "undefined") return null
+
   const raw = sessionStorage.getItem('auth:current_user')
   return raw ? JSON.parse(raw) : null;
 }

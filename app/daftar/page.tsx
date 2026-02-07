@@ -1,6 +1,6 @@
 'use client'
 import { AuthForm } from "@/components/layout/AuthForm";
-import { getUserList } from "@/lib/utils";
+import { daftar } from "@/lib/auth";
 import { AuthData } from "@/types/auth";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -10,21 +10,11 @@ export default function Daftar() {
   const router = useRouter()
   
   const handleSubmit = (data: AuthData) => {
-    const users = getUserList()
-    
-    const exists = users.some(u => u.username === data.username)
-    if (exists) {
+    const response = daftar(data)
+    if (!response.ok) {
       setError('User telah terdaftar')
       return
     }
-
-    users.push({
-      username: data.username,
-      password: data.password,
-    })
-
-    localStorage.setItem("user_list", JSON.stringify(users))
-
     router.push('/login')
   }
 

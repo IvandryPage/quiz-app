@@ -10,3 +10,4 @@ export type AuthData = {
 }
 
 export type AuthType = 'login' | 'daftar'
+export type AuthResponse = {ok: true} | {ok: false, error: string}

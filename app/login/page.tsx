@@ -1,6 +1,6 @@
 'use client'
 import { AuthForm } from "@/components/layout/AuthForm"
-import { getActiveUser, getUserList } from "@/lib/utils"
+import { isAuthenticated, login } from "@/lib/auth"
 import { AuthData } from "@/types/auth"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
@@ -10,21 +10,17 @@ export default function Login() {
   const router = useRouter()
   
   useEffect(() => {
-    if (getActiveUser()) {
+    if (isAuthenticated()) {
       router.replace('/')
     }
   })
 
   const handleSubmit = (data: AuthData) => {
-    const users = getUserList()
-
-    const user = users.find(u => u.username === data.username && u.password === data.password)
-    if (!user) {
+    const response = login(data)
+    if (!response.ok) {
       setError('Username atau Password salah!')
       return
     }
-    
-    sessionStorage.setItem('auth:current_user', JSON.stringify(data.username))
     router.replace("/")
   }
 
