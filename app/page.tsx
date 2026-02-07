@@ -1,7 +1,20 @@
+'use client'
+import { getActiveUser } from "@/lib/utils"
+import { useRouter } from "next/navigation"
+import { useEffect } from "react"
+
 export default function Home() {
+  const router = useRouter()
+
+  useEffect(() => {
+    if (!getActiveUser()) {
+      router.replace('/login')
+    }
+  })
+  
   return (
-    <div className="h-screen w-screen text-9xl flex items-center justify-center">
-      <p>Quiz App Challenge</p>
-    </div>
+    <main className="grid grid-cols-12">
+
+    </main>
   )
 }

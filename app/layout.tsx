@@ -1,5 +1,18 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Nunito, Inter_Tight } from "next/font/google"
+
+const nunito = Nunito({
+  variable: '--font-nunito',
+  subsets: ['latin'],
+  display: 'swap'
+})
+
+const inter = Inter_Tight({
+  variable: '--font-inter',
+  subsets: ['latin'],
+  display: 'swap'
+})
 
 export const metadata: Metadata = {
   title: "DOT Challenge",
@@ -14,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body
-        className={`antialiased`}
+        className={`${nunito.variable} ${inter.variable} antialiased`}
       >
         {children}
       </body>

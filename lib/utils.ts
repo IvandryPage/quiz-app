@@ -1,0 +1,48 @@
+import { AuthData, AuthType, User } from "@/types/auth"
+import { clsx, type ClassValue } from "clsx"
+import { twMerge } from "tailwind-merge"
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
+
+/* Auth Utilities */
+export function getUserList(): User[] {
+  const raw = localStorage.getItem('user_list')
+  const users: User[] = raw ? JSON.parse(raw) : [];
+  return users
+}
+
+export function getActiveUser() {
+  const raw = sessionStorage.getItem('auth:current_user')
+  return raw ? JSON.parse(raw) : null;
+}
+
+/* Form Utilities */
+export function getContent(type: string) {
+  const content = type === 'login' ? {
+      title: 'Login',
+      cta: 'Belum memiliki akun?',
+      ctaLink: '/daftar',
+      action: 'Masuk'
+    } : {
+      title: 'Daftar',
+      cta: 'Sudah memiliki akun?',
+      ctaLink: '/login',
+      action: 'Daftar'
+    }
+
+  return content
+}
+
+export function getData(formData: FormData, type: AuthType): AuthData {
+  const data: AuthData = {
+    username: formData.get('username') as string,
+    password: formData.get('password') as string,
+  }
+
+  if (type == 'daftar') {
+    data.confirmPassword = formData.get('confirmPassword') as string
+  }
+  return data
+}
