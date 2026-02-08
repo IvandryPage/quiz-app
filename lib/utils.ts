@@ -48,3 +48,19 @@ export function getData(formData: FormData, type: AuthType): AuthData {
   }
   return data
 }
+
+/* Quiz Utilities */
+export function shuffle<T>(array: T[]): T[] {
+  const result = [...array]
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]]
+  }
+  return result
+}
+
+export function decodeHtml(html: string): string {
+  const txt = document.createElement("textarea")
+  txt.innerHTML = html
+  return txt.value
+}

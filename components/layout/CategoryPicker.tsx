@@ -14,6 +14,7 @@ export default function CategoryPicker() {
     e.preventDefault()
     router.push(`/quiz?category=${selectedCategory}`)
   }
+  
   return (
     <form onSubmit={handleSubmit}>
       <div className="flex flex-wrap gap-5">

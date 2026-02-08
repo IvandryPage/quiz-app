@@ -23,6 +23,13 @@
   .bold-shadow {
     @apply border! border-foreground! shadow-[10px_10px_0_var(--foreground)]!;
   }
+
+  .light-shadow {
+    @apply border! border-foreground! shadow-[2px_2px_0_var(--foreground)]!;
+  }
+  .light-dark-shadow {
+    @apply border! border-background! shadow-[2px_2px_0_var(--background)]!;
+  }
 }
 
 body {

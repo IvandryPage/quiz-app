@@ -13,8 +13,8 @@ export async function fetchCategories(): Promise<Category[]> {
   return res.data.trivia_categories
 }
 
-
-export async function fetchQuestions(categoryId: number): Promise<Question[]> {
-  const res = await api.get<QuestionDTO>(`api.php?amount=10&category=${categoryId}&type=multiple`)
+export async function fetchQuestions(categoryId: number): Promise<Question[] | null> {
+  if (!categoryId) return null
+  const res = await api.get<QuestionDTO>(`/api.php?amount=10&category=${categoryId}&type=multiple`)
   return res.data.results
 }

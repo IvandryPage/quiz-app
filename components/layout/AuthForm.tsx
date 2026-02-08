@@ -115,7 +115,7 @@ export function AuthForm({ type, onSubmit, error }: AuthFormProps) {
                 placeholder="Ulangi password"
                 minLength={8}
                 onChange={handleChange}
-                onBlur={() => setConfirmTouched(true)}
+                onFocus={() => setConfirmTouched(true)}
                 aria-invalid={showPasswordError}
                 className={showPasswordError ? "border-red-500 focus-visible:ring-red-500" : ""}
                 required
